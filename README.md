@@ -1,6 +1,6 @@
 # How much energy do spiking neural networks really save?
 
-*An independent project, following my UCLA COSMOS 2026 work on spiking neural networks (SNNs). 
+An independent project, following my UCLA COSMOS 2026 work on spiking neural networks (SNNs). 
 
 ## 1. Summary
 
@@ -205,7 +205,7 @@ The costs of section 5 are for 45 nm chips and a small memory. At 7 nm, or with 
 - **Best cases.** Its advantage shrinks as memory gets more expensive, because a spike still makes two or three memory accesses while a conventional connection makes one or none.
 - **SHD.** Against the order-blind network, and against the LSTM at 8 bits, RadLIF uses more energy once a memory access costs more than about 3 multiply-adds. This study uses 5.4. Against the LSTM as trained, this happens only across windows, above about 9.
 - **SSC.** The spiking network uses less energy than the LSTM up to a cost of about 7. Beyond that, it uses more only in the best case across windows.
-- **At about 12, the 7 nm value of section 5,** two answers differ from those at 5.4, both across windows. On SSC, the spiking network would use 1.3 to 1.4 times the LSTM's energy. On SHD, RadLIF as trained would use about 1.3 times the LSTM's.This assumes that a register access still costs one multiply-add. If it rises together with the memory price, no answer reverses.
+- **At about 12, the 7 nm value of section 5,** two answers differ from those at 5.4, both across windows. On SSC, the spiking network would use 1.3 to 1.4 times the LSTM's energy. On SHD, RadLIF as trained would use about 1.3 times the LSTM's. This assumes that a register access still costs one multiply-add. If it rises together with the memory price, no answer reverses.
 
 I added this analysis after the main results were known. It changes none of them; it shows how far they carry.
 
@@ -270,9 +270,9 @@ The decisions and conclusions in this study are mine, and I am responsible for a
 | | Student | Claude (AI assistant, Anthropic) |
 |---|---|---|
 | **Study design** | Took my COSMOS question to published networks. Chose the datasets, the benchmarks and the framework: each benchmark against two networks of the same size, one of the other kind and one that ignores order. Proposed the follow-up experiments. | Set out options for me to choose from, and worked out sizes, settings and reporting rules. |
-| **Energy analysis** | Chose Dampfhoffer's energy model, which I had used at COSMOS. Decided the four ways of counting, the 8-bit numbers and the rule for zeros. And teh final formulas for energy calculations| Generated the notebook for energy analysis calculations and plots. |
+| **Energy analysis** | Chose Dampfhoffer's energy model, which I had used at COSMOS. Decided the four ways of counting, the 8-bit numbers and the rule for zeros. And the final formulas for energy calculations| Generated the notebook for energy analysis calculations and plots. |
 | **Code and figures** | Specified what the notebooks calculate and what the figures show, and refined this over several rounds. Wrote no code. | Wrote all of the code, adapting RadLIF from its authors' code (SpArch). |
-| **Checking** | Checked the results notebook against Dampfhoffer's model. Audited the results and made corrections |  |
+| **Checking** | Checked the results notebook against Dampfhoffer's model. Audited the results and made corrections | Created an Excel version to check and verify |
 | **Text** | Decided the structure, and what each section covers, reviewed every section of the initial draft, edited it for required changes and correcting language and contents. | Drafted the first version from Student's specifications, and inputs, project notebooks and decision logs. |
 
 My main decisions, in the [November version](november_2026_version/README.md) and in this one, and what each changed:
@@ -293,8 +293,8 @@ My main decisions, in the [November version](november_2026_version/README.md) an
 | `3_results_and_energy` | Calculates every energy, table and comparison from the saved runs |
 | `4_8bit_check_SHD`, `5_8bit_check_SSC` | Train the networks again and test them at 8 and 16 bits |
 | `6_figures` | Draws the figures of this README and of RESULTS.md from the saved results |
-| `supporting/`, `pilots/` | The three supporting experiments |
-| [`results/`](results) | The saved results, and [`results_and_energy.xlsx`](results/results_and_energy.xlsx), a workbook with every run and the energy formulas |
+| `supporting/` | The three supporting experiments |
+| [`results/`](results) | The saved runs behind the numbers: the main study, the 8-bit check and the supporting experiments |
 | [RESULTS](RESULTS.md), [METHODS](METHODS.md), [ENERGY_MODEL](ENERGY_MODEL.md) | The full results, methods and energy formulas |
 | [HISTORY](HISTORY.md), [REFERENCES](REFERENCES.md) | How the project came about and changed; the sources |
 | [DECISION_LOG](DECISION_LOG.md) | The design decisions, with the reason for each |
