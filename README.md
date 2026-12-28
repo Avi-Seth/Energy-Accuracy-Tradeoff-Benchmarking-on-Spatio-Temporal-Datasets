@@ -1,6 +1,7 @@
 # How much energy do spiking neural networks really save?
 
 An independent project, following my UCLA COSMOS 2026 work on spiking neural networks (SNNs). 
+The earlier version (November 2026, 428 runs) is in [`november_2026_version`](november_2026_version).
 
 ## 1. Summary
 
@@ -273,7 +274,7 @@ The decisions and conclusions in this study are mine, and I am responsible for a
 | **Energy analysis** | Chose Dampfhoffer's energy model, which I had used at COSMOS. Decided the four ways of counting, the 8-bit numbers and the rule for zeros. And the final formulas for energy calculations| Generated the notebook for energy analysis calculations and plots. |
 | **Code and figures** | Specified what the notebooks calculate and what the figures show, and refined this over several rounds. Wrote no code. | Wrote all of the code, adapting RadLIF from its authors' code (SpArch). |
 | **Checking** | Checked the results notebook against Dampfhoffer's model. Audited the results and made corrections | Created an Excel version to check and verify |
-| **Text** | Decided the structure, and what each section covers, reviewed every section of the initial draft, edited it for required changes and correcting language and contents. | Drafted the first version from Student's specifications, and inputs, project notebooks and decision logs. |
+| **Text** | Decided the structure, and what each section covers, reviewed every section of the initial draft, edited it for required changes and correcting language and contents. | Drafted the first version from my specifications and inputs, the project notebooks and the decision log. |
 
 My main decisions, in the [November version](november_2026_version/README.md) and in this one, and what each changed:
 
