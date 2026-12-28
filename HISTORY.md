@@ -65,4 +65,4 @@ Each of these was added after the main results were known, and [RESULTS.md](RESU
 
 ---
 
-*Initially drafted by Claude (Anthropic), an AI assistant, using Student's inputs, project's notebook and the decision log; Student checked all sections, edited and finalized. see [Attributions and AI use](README.md#10-attributions-and-ai-use).*
+*Initially drafted by Claude (Anthropic), an AI assistant, using my inputs, the project's notebooks and the decision log. I checked all sections, edited and finalized them. See [Attributions and AI use](README.md#10-attributions-and-ai-use).*
