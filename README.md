@@ -270,7 +270,7 @@ The decisions and conclusions in this study are mine, and I am responsible for a
 
 | | What I did | What Claude did (AI assistant, Anthropic) |
 |---|---|---|
-| **Study design** | Took my COSMOS question to published networks. Chose the datasets, the benchmarks and the framework: each benchmark against two networks of the same size, one of the other kind and one that ignores order. Proposed the follow-up experiments. | Set out options for me to choose from, and worked out sizes, settings and reporting rules. |
+| **Study design** | Took my COSMOS question to published networks. Chose the datasets, the benchmarks and the framework: each benchmark against two networks of the same size, one of the other kind and one that ignores order. Proposed the follow-up experiments. | Set out options for me to choose from, and worked out sizes, settings and reporting rules. Designed the word-sequence test. |
 | **Energy analysis** | Chose Dampfhoffer's energy model, which I had used at COSMOS. Decided the four ways of counting, the 8-bit numbers and the rule for zeros. And the final formulas for energy calculations| Generated the notebook for energy analysis calculations and plots. |
 | **Code and figures** | Specified what the notebooks calculate and what the figures show, and refined this over several rounds. Wrote no code. | Wrote all of the code, adapting RadLIF from its authors' code (SpArch). |
 | **Checking** | Checked the results notebook against Dampfhoffer's model. Audited the results and made corrections | Created an Excel version to check and verify |
