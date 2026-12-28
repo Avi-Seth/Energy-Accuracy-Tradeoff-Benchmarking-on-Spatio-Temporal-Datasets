@@ -1,67 +1,35 @@
 # References
 
+The sources of the study introduced in the [README](README.md), and what the project takes from each. Every title is a link to its source.
 
-## Data
+## 1. Main sources
 
-1. B. Cramer, Y. Stradmann, J. Schemmel and F. Zenke. The Heidelberg Spiking Data Sets for the
-   Systematic Evaluation of Spiking Neural Networks. *IEEE Transactions on Neural Networks and Learning
-   Systems* 33(7), 2744-2757 (2022; published online 2020). doi:10.1109/TNNLS.2020.3044364.
-   Data: https://zenkelab.org/datasets/ (Creative Commons Attribution 4.0 International).
-   (SHD and SSC; the LSTM set-up of `lstm_paper`.)
-2. A. Amir et al. A Low Power, Fully Event-Based Gesture Recognition System. *2017 IEEE Conference on
-   Computer Vision and Pattern Recognition (CVPR)*, 7388-7397 (2017). doi:10.1109/CVPR.2017.781.
-   Downloaded with the tonic library:
-   https://tonic.readthedocs.io/en/latest/generated/tonic.datasets.DVSGesture.html
-   (DVS128 Gesture; exploration notebook only, off by default.)
+| Source | What this project takes from it |
+|---|---|
+| Cramer et al. (2022). [The Heidelberg spiking data sets for the systematic evaluation of spiking neural networks](https://doi.org/10.1109/TNNLS.2020.3044364) | The SHD and SSC datasets; the published LSTM for SSC, with its settings and accuracy (75.0% in the text; 73.0% in Table 1, trained with a different loss); the main dropout level of LSTM 695. SSC is made from the recordings of [Speech Commands](https://arxiv.org/abs/1804.03209) (Warden, 2018) |
+| IEEE DataPort. [Heidelberg Spiking Datasets](https://doi.org/10.21227/51gn-m114) | The split sizes in the datasets' description, and their licence |
+| Bittar and Garner (2022). [A surrogate gradient spiking baseline for speech command recognition](https://doi.org/10.3389/fnins.2022.865897) | RadLIF, its equations and settings; its 94.62% on SHD; 73.25% on SSC with a smaller RadLIF, used in one of the rules; the "roughly 320 times less energy" estimate tested in Q2b |
+| Idiap Research Institute. [SpArch](https://github.com/idiap/sparch) | The authors' code for RadLIF, adapted in the notebooks (BSD-3-Clause licence), and its default batch size |
+| Dampfhoffer (2023), PhD thesis, chapters 3 and 4. [Models and algorithms for implementing energy-efficient spiking neural networks on neuromorphic hardware at the edge](https://theses.hal.science/tel-04331152) | The point that most of the energy goes to memory accesses; one imagined chip for all networks; three of the four ways of counting energy, including a best case that skips zero inputs; the voltage kept in memory; the cost of a register access (Table 3.1); an earlier comparison on SHD and SSC by counting operations |
+| Dampfhoffer et al. (2023). [Are SNNs really more energy-efficient than ANNs? An in-depth hardware-aware study](https://doi.org/10.1109/TETCI.2022.3214509) | The published article on chapter 3 of the thesis. My COSMOS project already used its energy approach |
+| Horowitz (2014). [Computing's energy problem (and what we can do about it)](https://doi.org/10.1109/ISSCC.2014.6757323) | The 45 nm prices of arithmetic and memory behind the relative costs (Figure 1.1.9), and the much higher cost of external memory |
+| Jouppi et al. (2021). [Ten lessons from three generations shaped Google's TPUv4i](https://doi.org/10.1109/ISCA52012.2021.00010) | 7 nm prices (Table 2), used to test how the answers depend on the cost of memory (README sections 5 and 6.4) |
+| Zaheer et al. (2017). [Deep Sets](https://arxiv.org/abs/1703.06114) | The idea behind the order-blind networks: the time windows are treated as a set, without an order |
+| Seth (2026). [UCLA-COSMOS-SNN-Energy-efficiency](https://github.com/Avi-Seth/UCLA-COSMOS-SNN-Energy-efficiency) | My COSMOS project, from which the question and the energy approach come |
 
-## Spiking networks
+## 2. Chips and designs named in the README
 
-3. A. Bittar and P. N. Garner. A surrogate gradient spiking baseline for speech command recognition.
-   *Frontiers in Neuroscience* 16, 865897 (2022). doi:10.3389/fnins.2022.865897.
-   (RadLIF and its training recipe.)
-4. SpArch: Spiking Architectures for Speech Technology. Idiap Research Institute.
-   https://github.com/idiap/sparch. Copyright 2022 Idiap Research Institute, BSD-3-Clause licence.
-   (The RadLIF code in `02_train_SHD.ipynb` is adapted from it; its notice is kept in the notebook.)
-5. J. K. Eshraghian et al. Training Spiking Neural Networks Using Lessons From Deep Learning.
-   *Proceedings of the IEEE* 111(9), 1016-1054 (2023). doi:10.1109/JPROC.2023.3308088.
-   (snnTorch: the neurons of SNN-FF 128 and SNN-R 128 follow snnTorch 1.0.0, checked in Step 11.)
-6. E. O. Neftci, H. Mostafa and F. Zenke. Surrogate Gradient Learning in Spiking Neural Networks:
-   Bringing the Power of Gradient-Based Optimization to Spiking Neural Networks. *IEEE Signal
-   Processing Magazine* 36(6), 51-63 (2019). doi:10.1109/MSP.2019.2931595.
-   (How the spiking networks are trained.)
+The first five show that the memory scenarios are reasonable; I did not study them in detail. The last one points to a direction for further work.
 
-## LSTM and training
+| Source | What it shows |
+|---|---|
+| **Eyeriss.** Chen et al. (2017). [Eyeriss: an energy-efficient reconfigurable accelerator for deep convolutional neural networks](https://doi.org/10.1109/JSSC.2016.2616357) | A built chip that switches off its weight read and multiplier for zero inputs |
+| **EIE.** Han et al. (2016). [EIE: efficient inference engine on compressed deep neural network](https://arxiv.org/abs/1602.01528) | A design, not manufactured, that skips the weights of zero inputs |
+| **NorthPole.** Modha et al. (2023). [Neural inference at the frontier of energy, space, and time](https://doi.org/10.1126/science.adh1174) | A chip that keeps all weights on the chip |
+| **Loihi 2.** Mészáros et al. (2025). [A complete pipeline for deploying SNNs with synaptic delays on Loihi 2](https://arxiv.org/abs/2510.13757) | Spiking networks with 8-bit weights run on Intel's chip, on SHD and SSC |
+| **ReckOn.** Frenkel and Indiveri (2022). [ReckOn: a 28nm sub-mm² task-agnostic spiking recurrent neural network processor enabling on-chip learning over second-long timescales](https://doi.org/10.1109/ISSCC42614.2022.9731734) | A built spiking processor, with a measured energy per synaptic operation of the same order as the model's |
+| Xu et al. (2024). [Optimizing event-based neural networks on digital neuromorphic architecture: a comprehensive design space exploration](https://doi.org/10.3389/fnins.2024.1335422) | Handling several spikes together lowers the cost of reading and writing the voltage (in simulation) |
 
-7. S. Hochreiter and J. Schmidhuber. Long Short-Term Memory. *Neural Computation* 9(8), 1735-1780
-   (1997). doi:10.1162/neco.1997.9.8.1735. (The LSTM.)
-8. F. A. Gers, J. Schmidhuber and F. Cummins. Learning to Forget: Continual Prediction with LSTM.
-   *Neural Computation* 12(10), 2451-2471 (2000). doi:10.1162/089976600300015015.
-   (The forget gate of the LSTMs used here; the 1997 LSTM had none.)
-9. Keras 2.3.0, LSTM layer source code.
-   https://github.com/keras-team/keras/blob/2.3.0/keras/layers/recurrent.py
-   (The defaults written out in `lstm_paper`: initialisers, forget-gate bias of 1, recurrent dropout.
-   Its documentation lists the papers behind them.)
-10. D. P. Kingma and J. Ba. Adam: A Method for Stochastic Optimization. *International Conference on
-    Learning Representations (ICLR)* (2015). arXiv:1412.6980. (Adam for SHD, Adamax for SSC.)
-11. S. Ioffe and C. Szegedy. Batch Normalization: Accelerating Deep Network Training by Reducing
-    Internal Covariate Shift. *Proceedings of the 32nd International Conference on Machine Learning*,
-    PMLR 37, 448-456 (2015). (Used in RadLIF 2x1,024 and OB 2x1,024.)
+---
 
-## Order-blind designs
 
-12. M. Zaheer, S. Kottur, S. Ravanbakhsh, B. Poczos, R. Salakhutdinov and A. Smola. Deep Sets.
-    *Advances in Neural Information Processing Systems 30* (2017). arXiv:1703.06114.
-    (The form of every order-blind design, and so of the order-blind ceiling.)
-13. C. R. Qi, H. Su, K. Mo and L. J. Guibas. PointNet: Deep Learning on Point Sets for 3D
-    Classification and Segmentation. *2017 IEEE Conference on Computer Vision and Pattern Recognition
-    (CVPR)*, 77-85 (2017). doi:10.1109/CVPR.2017.16. (Combining the windows by their maximum.)
-
-## Energy
-
-14. M. Dampfhoffer, T. Mesquida, A. Valentian and L. Anghel. Are SNNs Really More Energy-Efficient Than
-    ANNs? An In-Depth Hardware-Aware Study. *IEEE Transactions on Emerging Topics in Computational
-    Intelligence* 7(3), 731-741 (2023; published online 2022). doi:10.1109/TETCI.2022.3214509.
-    (The energy question and the accounting method of `04_analyze_results.ipynb`, Step 6.)
-15. M. Horowitz. Computing's energy problem (and what we can do about it). *2014 IEEE International
-    Solid-State Circuits Conference (ISSCC), Digest of Technical Papers*, 10-14 (2014).
-    doi:10.1109/ISSCC.2014.6757323. (The 45 nm costs of 8-bit memory reads and arithmetic.)
