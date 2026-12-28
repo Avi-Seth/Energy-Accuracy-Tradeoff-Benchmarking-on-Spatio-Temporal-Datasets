@@ -178,4 +178,4 @@ The sources are listed in [REFERENCES.md](REFERENCES.md), except Gudaparthi (202
 
 ---
 
-*Initially drafted by Claude (Anthropic), an AI assistant, using Student's specifications, results notebook and the decision log; Student checked all sections, edited and finalized. see [Attributions and AI use](README.md#10-attributions-and-ai-use).*
+*Initially drafted by Claude (Anthropic), an AI assistant, using my specifications, the results notebook and the decision log. I checked all sections, edited and finalized them. See [Attributions and AI use](README.md#10-attributions-and-ai-use).*
