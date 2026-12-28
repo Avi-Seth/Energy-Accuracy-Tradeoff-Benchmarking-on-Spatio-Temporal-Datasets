@@ -113,10 +113,10 @@ Two pilots on SHD came before the main runs. They led to two changes: the SHD va
 | 8-bit check, SHD | 15 | about 1.9 hours |
 | 8-bit check, SSC | 9 | about 8 hours |
 
-The 56 main runs include two small order-blind designs (mean-and-max 2×128, with and without dropout; 16 runs) that were trained as planned but left out of the analysis, because no question depends on them. Their runs stay in the saved results.
+The 56 main runs include two small order-blind networks (OB 2×128, with and without input dropout; 16 runs). They are not of the benchmarks' size, so no comparison or figure uses them. Without dropout they scored 74.23% on SHD and 50.24% on SSC; with dropout, 76.70% and 61.98%. The last is 5.83 points above OB 2×274. Their runs are in the saved results.
 
 All notebooks are written in Python, and those that train networks use PyTorch. They and the results notebook were run on Google Colab; `6_figures.ipynb` only draws figures from the saved results. Three supporting experiments, added after the main results, have their own notebooks; [RESULTS.md](RESULTS.md) describes them. The two 8-bit notebooks name the training notebooks as they were called while the project was running: `SHD_runs_2026-12-23_0121UTC.ipynb` is now `1_train_SHD.ipynb`, and `SSC_runs_2026-12-23_0121UTC.ipynb` is `2_train_SSC.ipynb`.
 
 ---
 
-*Initially drafted by Claude (Anthropic), an AI assistant, using Student's inputs, project's notebook and the decision log; Student checked all sections, edited and finalized. see [Attributions and AI use](README.md#10-attributions-and-ai-use).*
+*Initially drafted by Claude (Anthropic), an AI assistant, using my inputs, the project's notebooks and the decision log. I checked all sections, edited and finalized them. See [Attributions and AI use](README.md#10-attributions-and-ai-use).*
