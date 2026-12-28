@@ -284,8 +284,7 @@ My main decisions, in the [November version](november_2026_version/README.md) an
 - **A test at 8 bits (December).** Training used 32-bit numbers, but the energy is for 8-bit ones. The test reversed another energy comparison on SHD, in favour of the LSTM, which Claude had not expected.
 - **Repeating the word-sequence test on SSC (December).** The networks had to name three spoken words in the right order. On SHD, the spiking network was 36 points more accurate than the LSTM, but only the spiking network was a published design. I therefore had the test repeated on SSC, where the published design is the LSTM. There, the LSTM was 15 points more accurate.
 
-**Support.** I had no research mentor. My parents have no background in spiking networks or research methods, but they talked decisions through with me, suggested angles to explore, and helped me finish when the work kept widening. My school's computer science teacher looked at my initial idea for this project at the start.
-
+**Support.** I had no research mentor for this project. At the start, I took a short brief of my idea to my school's computer science teacher, who discussed it with me and encouraged me to pursue it. My parents know the basics of conventional neural networks, but spiking networks and my research questions were new to them. We talked decisions through, and they suggested angles to explore and helped me keep the project to a size I could finish. They also watched over long Google Colab runs at night, and helped me set clear instructions (guardrails) for Claude.
 ## 11. Files and how to run
 
 | File | What it is |
