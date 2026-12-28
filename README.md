@@ -267,7 +267,7 @@ Spiking and conventional recurrent networks have been compared on these two data
 
 The decisions and conclusions in this study are mine, and I am responsible for any errors that remain. [DECISION_LOG.md](DECISION_LOG.md) lists the design decisions, with the reason for each.
 
-| | Student | Claude (AI assistant, Anthropic) |
+| | What I did | What Claude did (AI assistant, Anthropic) |
 |---|---|---|
 | **Study design** | Took my COSMOS question to published networks. Chose the datasets, the benchmarks and the framework: each benchmark against two networks of the same size, one of the other kind and one that ignores order. Proposed the follow-up experiments. | Set out options for me to choose from, and worked out sizes, settings and reporting rules. |
 | **Energy analysis** | Chose Dampfhoffer's energy model, which I had used at COSMOS. Decided the four ways of counting, the 8-bit numbers and the rule for zeros. And the final formulas for energy calculations| Generated the notebook for energy analysis calculations and plots. |
