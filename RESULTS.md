@@ -206,4 +206,4 @@ It used 12 to 19% less energy and was 14.50 points less accurate (SD 1.74). Each
 
 The choices made after the results were known are listed in [DECISION_LOG.md](DECISION_LOG.md), Part 2. The saved runs behind these numbers are in [`results/`](results).
 
-*Initially Drafted by Claude (Anthropic), an AI assistant, from the Student's specifications/inputs, project's notebooks, results and decision log; Student checked each section, edited contents and finalized this document. See [Attributions and AI use](README.md#10-attributions-and-ai-use).*
+*Initially drafted by Claude (Anthropic), an AI assistant, from my specifications and inputs, the project's notebooks, results and decision log. I checked each section, edited the contents and finalized this document. See [Attributions and AI use](README.md#10-attributions-and-ai-use).*
